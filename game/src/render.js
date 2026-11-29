@@ -327,15 +327,15 @@ export class Renderer {
     const ctx = this.ctx;
     this.bar(ctx, 40, 26, 520, 26, p1.hp / p1.maxHp, p1.def.color, false, p1.def.name, 'P1');
     this.bar(ctx, 720, 26, 520, 26, p2.hp / p2.maxHp, p2.def.color, true, p2.def.name, 'P2');
-    // Round pips.
+    // Round pips flank the timer.
     for (let i = 0; i < 2; i++) {
       ctx.fillStyle = i < p1.rounds ? '#ffd23e' : 'rgba(255,255,255,0.25)';
       ctx.beginPath();
-      ctx.arc(300 + i * 26, 68, 9, 0, Math.PI * 2);
+      ctx.arc(584 - i * 24, 44, 9, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = i < p2.rounds ? '#ffd23e' : 'rgba(255,255,255,0.25)';
       ctx.beginPath();
-      ctx.arc(954 - i * 26, 68, 9, 0, Math.PI * 2);
+      ctx.arc(696 + i * 24, 44, 9, 0, Math.PI * 2);
       ctx.fill();
     }
     // Timer.
@@ -351,15 +351,15 @@ export class Renderer {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(String(Math.max(0, Math.ceil(timer))), 640, 46);
-    // Super meters.
-    this.meter(ctx, 40, 58, 300, 10, p1.meter, p1.def.accent, false);
-    this.meter(ctx, 940, 58, 300, 10, p2.meter, p2.def.accent, true);
+    // Super meters sit under the names.
+    this.meter(ctx, 40, 74, 300, 10, p1.meter, p1.def.accent, false);
+    this.meter(ctx, 940, 74, 300, 10, p2.meter, p2.def.accent, true);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('SUPER — H: ' + p1.def.special.name, 40, 84);
+    ctx.fillText('SUPER — H: ' + p1.def.special.name, 40, 100);
     ctx.textAlign = 'right';
-    ctx.fillText('SUPER — P: ' + p2.def.special.name, 1240, 84);
+    ctx.fillText('SUPER — P: ' + p2.def.special.name, 1240, 100);
     // Center banner (ROUND 1 / FIGHT! / K.O.).
     if (banner) {
       ctx.save();
@@ -410,7 +410,7 @@ export class Renderer {
     ctx.font = 'bold 15px sans-serif';
     ctx.textBaseline = 'middle';
     ctx.textAlign = flip ? 'right' : 'left';
-    ctx.fillText(tag + ' · ' + name, flip ? x + w : x, y + h + 16);
+    ctx.fillText(tag + ' · ' + name, flip ? x + w : x, y + h + 14);
   }
 
   meter(ctx, x, y, w, h, value, color, flip) {
@@ -509,12 +509,17 @@ export class Renderer {
       const y = 150;
       const picked = (phase === 0 && p1Pick === i) || (phase === 1 && p2Pick === i);
       const chosen = phase === 2 && (p1Pick === i || p2Pick === i);
-      ctx.fillStyle = picked ? c.color : 'rgba(20,16,40,0.9)';
-      rr(ctx, x, y, cardW, 380, 16);
+      ctx.fillStyle = 'rgba(20,16,40,0.92)';
+      rr(ctx, x, y, cardW, 400, 16);
       ctx.fill();
       ctx.strokeStyle = picked ? '#ffd23e' : 'rgba(255,255,255,0.25)';
       ctx.lineWidth = picked ? 4 : 2;
       ctx.stroke();
+      if (picked) {
+        ctx.fillStyle = c.color;
+        rr(ctx, x, y, cardW, 14, 7);
+        ctx.fill();
+      }
       // Portrait: a big code-drawn bust of the fighter.
       ctx.save();
       ctx.translate(x + cardW / 2, y + 150);
@@ -536,20 +541,20 @@ export class Renderer {
       ctx.restore();
       ctx.fillStyle = '#fff';
       ctx.font = '900 30px sans-serif';
-      ctx.fillText(c.name.toUpperCase(), x + cardW / 2, y + 300);
+      ctx.fillText(c.name.toUpperCase(), x + cardW / 2, y + 292);
       ctx.font = 'bold 17px sans-serif';
       ctx.fillStyle = c.accent;
-      ctx.fillText(c.title, x + cardW / 2, y + 332);
+      ctx.fillText(c.title, x + cardW / 2, y + 324);
       ctx.font = '14px sans-serif';
       ctx.fillStyle = '#d8d8e4';
-      ctx.fillText(c.tag, x + cardW / 2, y + 358);
+      ctx.fillText(c.tag, x + cardW / 2, y + 350);
       ctx.font = '13px sans-serif';
       ctx.fillStyle = '#bdbdd0';
-      ctx.fillText(`HP ${c.hp} · Speed ${c.walk.toFixed(1)} · Reach ${c.heavy.range}`, x + cardW / 2, y + 378);
+      ctx.fillText(`HP ${c.hp} · Speed ${c.walk.toFixed(1)} · Reach ${c.heavy.range}`, x + cardW / 2, y + 374);
       if (chosen) {
         ctx.fillStyle = '#ffd23e';
         ctx.font = 'bold 18px sans-serif';
-        ctx.fillText(p1Pick === i ? '★ P1' : '★ P2', x + cardW / 2, y + 404);
+        ctx.fillText(p1Pick === i ? '★ P1' : '★ P2', x + cardW / 2, y + 396);
       }
     });
     if (phase === 2) {

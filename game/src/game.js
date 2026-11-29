@@ -206,7 +206,7 @@ export class Game {
     const cardAt = (x, y) => {
       for (let i = 0; i < ROSTER.length; i++) {
         const cx = 640 - totalW / 2 + i * (cardW + gap);
-        if (x >= cx && x <= cx + cardW && y >= 150 && y <= 530) return i;
+        if (x >= cx && x <= cx + cardW && y >= 150 && y <= 550) return i;
       }
       return -1;
     };
